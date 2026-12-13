@@ -1,0 +1,14 @@
+:host {
+  box-sizing: border-box;
+  display: grid;
+  min-height: calc(100vh - 56px);
+  padding: 1.5rem;
+  place-items: center;
+}
+
+form {
+  width: min(100%, 32rem) !important;
+  margin: 0 !important;
+  border-radius: 0.75rem;
+  box-shadow: 0 1rem 2rem rgb(15 23 42 / 10%);
+}

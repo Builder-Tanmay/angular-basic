@@ -1,0 +1,30 @@
+<hr>
+<p >parent works!</p>
+<hr>
+
+
+<app-child [name]="name" *ngIf="isVisible">
+    <ul>
+        <li>Apple</li>
+        <li>Orange</li>
+        <li>Grape</li>
+    </ul>
+</app-child>
+
+<hr>
+
+<app-child [name]="name" *ngIf="isVisible">
+    <div>
+        <h2>Welcome, {{ name }}!</h2>
+        <p>lorem ipsum dolor sit amet</p>
+    </div>
+</app-child>
+
+<hr>
+
+<button class="btn btn-danger m-3" (click)="changeVisibility()">SHOW/HIDE</button>
+<hr>
+<button class="btn btn-primary m-3" (click)="changeName('Manisha')">Manisha</button>
+<button class="btn btn-primary m-3" (click)="changeName('TAnisha')">TAnisha</button>
+<button class="btn btn-primary m-3" (click)="changeName('Kanisha')">Kanisha</button>
+<hr>

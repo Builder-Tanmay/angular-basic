@@ -1,0 +1,63 @@
+<p>form-handling1 works!</p>
+<br>
+<hr>
+
+<form  action=""  #myform="ngForm" (ngSubmit)="onSubmit(myform )" >
+<label for="">Name</label>
+<input type="text" name="myname" id="" #myname="ngModel" ngModel required minlength="2">
+<div *ngIf="myname.invalid && (myname.dirty || myname.touched)" class="alert alert-danger">
+  <div *ngIf="myname.errors?.['required']">
+    Name is required.
+  </div>
+  <div *ngIf="myname.errors?.['minlength']">
+    Name must be at least 2 characters long.
+  </div>
+  </div>
+
+<br>
+ 
+
+<label for="">Email</label>
+<input  type="email" #myemail="ngModel" name="email" ngModel  required email>
+
+<div *ngIf="myemail.invalid && (myemail.dirty || myemail.touched)" class="alert alert-danger">
+  <div *ngIf="myemail.errors?.['required']">
+    Email is required.
+  </div>
+  <div *ngIf="myemail.errors?.['email']">
+    Invalid email format.
+  </div>    
+  </div>
+<br>
+
+
+<label class="form-label" for="password">Password</label>
+<input type="text" name="password" id="password" #password="ngModel" ngModel required minlength="6">
+<div *ngIf="password.invalid && (password.dirty || password.touched)" class="alert alert-danger">
+  <div *ngIf="password.errors?.['required']">
+    Password is required.
+  </div>
+  <div *ngIf="password.errors?.['minlength']">
+    Password must be at least 6 characters long.
+  </div>
+  </div>
+<br>
+
+<label class="form-label" for="age">Age</label>
+<input type="number" name="age" id="age" #age="ngModel" ngModel required min="18" max="100">
+
+<div *ngIf="age.invalid && (age.dirty || age.touched)" class="alert alert-danger">
+  <div *ngIf="age.errors?.['required']">
+    Age is required.
+  </div>
+  <div *ngIf="age.errors?.['min']">
+    Age must be at least 18.
+  </div>
+  <div *ngIf="age.errors?.['max']">
+    Age must be at most 100.
+  </div>
+</div>
+
+<button type="submit" [disabled]="myform.invalid">login</button>
+
+</form>

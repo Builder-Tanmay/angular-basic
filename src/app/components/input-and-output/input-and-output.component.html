@@ -1,0 +1,20 @@
+<p>input-and-output works!</p>
+<app-product [title]="productName"
+[description]="pDescription"
+[price]="price">
+</app-product>
+<hr>
+
+<h3>Output </h3>
+
+        <app-output  (eventEmitter)="receivedData($event)"></app-output>
+
+<hr>
+<app-product title="Mobile" imageUrl="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFPeyuepPcn8ZHMWUcdihurQYqw2YbyeBayfV3FRc6Sg&s=10"></app-product>
+<app-product title="Tablet"></app-product>
+
+<app-recipe name="Classic Margherita Pizza"`
+image="https://cdn.dummyjson.com/recipe-images/1.webp"
+[rating]="4" ></app-recipe>
+
+

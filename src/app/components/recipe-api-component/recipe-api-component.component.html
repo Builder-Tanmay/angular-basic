@@ -1,0 +1,12 @@
+<p>recipe-api-component works!</p>
+
+<div class="recipe border card " *ngFor="let r of recipies">
+    <img [src]="r.image" alt="Recipe Image" width="200" height="200">
+    <h5>{{ r.name }}</h5>
+    
+    <ul>
+        <li *ngFor="let i of r.ingredients">
+            {{ i}}
+        </li>
+    </ul>
+</div>

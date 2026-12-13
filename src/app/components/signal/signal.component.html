@@ -1,0 +1,50 @@
+<section class="todo-card" aria-labelledby="todo-title">
+  <header class="todo-header">
+    <p class="eyebrow">Angular Signals</p>
+    <h1 id="todo-title">My tasks</h1>
+    <p class="subtitle">Keep track of what you need to get done.</p>
+  </header>
+
+  <form class="todo-form" (ngSubmit)="addTodo(todoInput)">
+    <label class="visually-hidden" for="new-todo">New task</label>
+    <input
+      #todoInput
+      id="new-todo"
+      type="text"
+      placeholder="What needs to be done?"
+      autocomplete="off"
+    >
+    <button type="submit">Add task</button>
+  </form>
+
+  <div class="todo-summary" aria-live="polite">
+    <span>{{ remainingCount() }} remaining</span>
+    <span>{{ completedCount() }} completed</span>
+  </div>
+
+  <ul class="todo-list">
+    @for (todo of todos(); track todo.id) {
+      <li class="todo-item" [class.completed]="todo.completed">
+        <label class="todo-label">
+          <input
+            type="checkbox"
+            [checked]="todo.completed"
+            (change)="toggleTodo(todo.id)"
+            [attr.aria-label]="'Mark ' + todo.title + ' as ' + (todo.completed ? 'active' : 'complete')"
+          >
+          <span>{{ todo.title }}</span>
+        </label>
+        <button
+          type="button"
+          class="remove-button"
+          (click)="removeTodo(todo.id)"
+          [attr.aria-label]="'Remove ' + todo.title"
+        >
+          Remove
+        </button>
+      </li>
+    } @empty {
+      <li class="empty-state">No tasks yet. Add one above.</li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,24 @@
+<p>directives works!</p>
+
+
+<hr>
+<ul>
+    <li *ngFor="let i of students; first as f">{{i}}</li>
+</ul>
+
+<div>
+    <div *ngFor="let p of products">
+        <p>{{p.title}}</p>
+        <img src="{{p.image}}" alt="" width="200px">
+    </div>
+
+    <div>
+    <div *ngFor="let b of books">
+        <div *ngIf="b.active">
+            <h3>{{ b.name }}</h3>
+            <p>Author: {{ b.author }}</p>
+            <p>Status: Active</p>
+            <hr>
+        </div>
+    </div>
+</div>

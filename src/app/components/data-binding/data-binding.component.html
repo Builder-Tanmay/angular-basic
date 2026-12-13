@@ -1,0 +1,35 @@
+
+<ul><li>One Way Data-Binding</li>
+    <ol>
+        <li>Interpolation</li>
+        <p>My name is {{name}}</p>
+        <p>age is {{age+10}}</p>
+
+
+    <li>Property Binding</li>
+        <input type="text" [value]="name">
+        <img src="" [alt]="name">
+
+    <li>Style Binding</li>
+    <h1 [style.color]="color">hello pillu😂😂😂</h1>
+
+
+    <li>Event Binding</li>
+        <button class="btn btn-primary"(click)="onBtnClick()">Click</button><br><br>
+        <button class="btn btn-success m-3" (click)="changeColor('green')"> Green</button>
+        <button class="btn btn-primary m-3" (click)="changeColor('blue')"> blue</button>
+        <button class="btn btn-danger m-3" (click)="changeColor('red')">red</button>
+        
+</ol>
+<p class="bg-color-yellow"[style.padding]="padding">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quod eveniet expedita unde vero eum libero! Id dignissimos numquam, quasi inventore ipsa est saepe enim nobis blanditiis vel natus error fuga.</p>
+
+
+<li>Two Way Data-Binding</li>
+<ol>
+    <li>ngModel(Forns Model)</li>
+    <input type="text" [(ngModel)]="name">
+    <input type="text" [(ngModel)]="padding">
+
+
+</ol>
+</ul>

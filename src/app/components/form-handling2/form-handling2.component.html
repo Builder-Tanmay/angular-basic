@@ -1,0 +1,45 @@
+<form class="container m-3 p-3 w-50 border border-primary" [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Email address</label>
+    
+    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" formControlName="email">
+    <div
+      *ngIf="formGroup.get('email')?.invalid && (formGroup.get('email')?.touched || formGroup.get('email')?.dirty)"
+      class="text-danger small mt-1"
+    >
+      <div *ngIf="formGroup.get('email')?.errors?.['required']">Email is required.</div>
+      <div *ngIf="formGroup.get('email')?.errors?.['email']">Enter a valid email address.</div>
+    </div>
+    <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password</label>
+    <input type="password" class="form-control" id="exampleInputPassword1" formControlName="password">
+    <div
+      *ngIf="formGroup.get('password')?.invalid && (formGroup.get('password')?.touched || formGroup.get('password')?.dirty)"
+      class="text-danger small mt-1"
+    >
+      <div *ngIf="formGroup.get('password')?.errors?.['required']">Password is required.</div>
+      <div *ngIf="formGroup.get('password')?.errors?.['pattern']">
+        Password must contain an uppercase letter, a lowercase letter, and a number.
+      </div>
+    </div>
+  </div>
+   <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Age</label>
+    <input type="age" class="form-control" id="age" formControlName="age">
+    <div
+      *ngIf="formGroup.get('age')?.invalid && (formGroup.get('age')?.touched || formGroup.get('age')?.dirty)"
+      class="text-danger small mt-1"
+    >
+      <div *ngIf="formGroup.get('age')?.errors?.['required']">Age is required.</div>
+      <div *ngIf="formGroup.get('age')?.errors?.['minlength']">Age must be at least 18 characters long.</div>
+      <div *ngIf="formGroup.get('age')?.errors?.['commonPassword']">This value matches a commonly used password.</div>
+    </div>
+  </div>
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
